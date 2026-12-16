@@ -51,11 +51,10 @@
 <p>Select a map below to explore Izril.</p>
 
 <div class="maps">
-    <a href="Izril Culture Map.svg">Culture Map</a>
+    <a href="Izril Clean Map.svg">Geographic Map</a>
     <a href="Izril Political Map.svg">Political Map</a>
-    <a href="Izril Geographic Map.svg">Geographic Map</a>
-    <a href="Izril Religion Map.svg">Religion Map</a>
-    <a href="Izril Trade Map.svg">Trade and Travel Routes</a>
+    <a href="Izril Biome Map.svg">Biomes Map</a>
+    <a href="Izril Culture Map.svg">Culture Map</a>
 </div>
 
 <footer>
