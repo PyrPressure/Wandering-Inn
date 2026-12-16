@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wandering Inn - Atlas of Izril</title>
+<style>
+    body {
+        background: #181c22;
+        color: #e5dfd0;
+        font-family: Georgia, serif;
+        text-align: center;
+        margin: 0;
+        padding: 50px 20px;
+    }
+    h1 {
+        color: #d4b477;
+        font-size: 42px;
+    }
+    .maps {
+        max-width: 650px;
+        margin: 40px auto;
+    }
+    a {
+        display: block;
+        padding: 20px;
+        margin: 15px 0;
+        background: #272e37;
+        border: 1px solid #66583e;
+        border-radius: 6px;
+        color: #e5dfd0;
+        text-decoration: none;
+        font-size: 22px;
+    }
+    a:hover {
+        background: #3b4653;
+        border-color: #d4b477;
+    }
+    footer {
+        margin-top: 50px;
+        color: #999;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Atlas of Izril</h1>
+<p>The Wandering Inn — Fan-Made Map Collection</p>
+<p>Select a map below to explore Izril.</p>
+
+<div class="maps">
+    <a href="Izril Culture Map.svg">Culture Map</a>
+    <a href="Izril Political Map.svg">Political Map</a>
+    <a href="Izril Geographic Map.svg">Geographic Map</a>
+    <a href="Izril Religion Map.svg">Religion Map</a>
+    <a href="Izril Trade Map.svg">Trade and Travel Routes</a>
+</div>
+
+<footer>
+    An unofficial fan-made cartographic project.<br>
+    Based on The Wandering Inn by pirateaba.<br>
+    Created using Azgaar's Fantasy Map Generator.
+</footer>
+
+</body>
+</html>
