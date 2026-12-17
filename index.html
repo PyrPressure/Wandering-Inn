@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wandering Inn - Atlas of Izril</title>
+
 <style>
     body {
         background: #181c22;
@@ -14,14 +15,24 @@
         margin: 0;
         padding: 50px 20px;
     }
+
     h1 {
         color: #d4b477;
         font-size: 42px;
     }
+
+    h2 {
+        color: #d4b477;
+        font-size: 24px;
+        font-weight: normal;
+        margin-top: 35px;
+    }
+
     .maps {
         max-width: 650px;
         margin: 40px auto;
     }
+
     a {
         display: block;
         padding: 20px;
@@ -32,29 +43,113 @@
         color: #e5dfd0;
         text-decoration: none;
         font-size: 22px;
+        transition: background 0.2s, border-color 0.2s;
     }
+
     a:hover {
         background: #3b4653;
         border-color: #d4b477;
     }
+
+    .interactive {
+        background: #353226;
+        border: 2px solid #d4b477;
+        color: #d4b477;
+        padding: 25px;
+    }
+
+    .interactive:hover {
+        background: #49412e;
+    }
+
+    .description {
+        display: block;
+        font-size: 14px;
+        color: #bcb8ae;
+        margin-top: 8px;
+        line-height: 1.5;
+    }
+
     footer {
         margin-top: 50px;
         color: #999;
         font-size: 14px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 25px 15px;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        a {
+            font-size: 20px;
+        }
     }
 </style>
 </head>
+
 <body>
 
 <h1>Atlas of Izril</h1>
+
 <p>The Wandering Inn — Fan-Made Map Collection</p>
+
 <p>Select a map below to explore Izril.</p>
 
 <div class="maps">
-    <a href="Izril Clean Map.svg">Geographic Map</a>
-    <a href="Izril Political Map.svg">Political Map</a>
-    <a href="Izril Biome Map.svg">Biomes Map</a>
-    <a href="Izril Culture Map.svg">Culture Map</a>
+
+    <h2>Interactive Atlas</h2>
+
+    <a class="interactive"
+       href="https://azgaar.github.io/Fantasy-Map-Generator/?maplink=https%3A%2F%2Fpyrpressure.github.io%2FWandering-Inn%2FIzril%2520Interactive.map&amp;view=1"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        Interactive Map of Izril
+
+        <span class="description">
+            Explore locations, click markers, read notes,
+            zoom and toggle map layers.
+            <br>
+            Opens in a new tab.
+        </span>
+    </a>
+
+    <h2>Static Map Collection</h2>
+
+    <a href="Izril Geographic Map.svg">
+        Geographic Map
+        <span class="description">
+            Terrain, settlements, rivers and geographic features.
+        </span>
+    </a>
+
+    <a href="Izril Political Map.svg">
+        Political Map
+        <span class="description">
+            Nations, territories and political boundaries.
+        </span>
+    </a>
+
+    <a href="Izril Biome Map.svg">
+        Biomes Map
+        <span class="description">
+            Environmental regions and landscapes.
+        </span>
+    </a>
+
+    <a href="Izril Culture Map.svg">
+        Culture Map
+        <span class="description">
+            Cultural regions and distribution.
+        </span>
+    </a>
+
 </div>
 
 <footer>
