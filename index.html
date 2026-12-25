@@ -1,183 +1,26 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Wandering Inn - Atlas of Izril</title>
 
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>The Wandering Inn - Atlas of Izril</title>
 <style>
-    body {
-        background: #181c22;
-        color: #e5dfd0;
-        font-family: Georgia, serif;
-        text-align: center;
-        margin: 0;
-        padding: 50px 20px;
-    }
+body{background:#181c22;color:#e5dfd0;font-family:Georgia,serif;text-align:center;margin:0;padding:50px 20px}h1{color:#d4b477;font-size:42px}.intro{max-width:750px;margin:20px auto;line-height:1.7}.maps,.notice{max-width:650px;margin:35px auto}.card{display:block;box-sizing:border-box;width:100%;padding:20px;margin:15px 0;background:#272e37;border:1px solid #66583e;border-radius:6px;color:#e5dfd0;text-decoration:none;font:22px Georgia,serif;cursor:pointer}.card:hover,.card:focus-visible{background:#3b4653;border-color:#d4b477}.interactive{background:#353226;border:2px solid #d4b477;color:#d4b477;padding:25px}.description{display:block;font-size:14px;color:#bcb8ae;margin-top:8px;line-height:1.6}.notice,footer{font-size:14px;line-height:1.6;color:#bcb8ae}footer{margin-top:50px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choices .card{margin:0;font-size:19px}dialog{background:#181c22;color:#e5dfd0;border:1px solid #d4b477;border-radius:8px;width:min(94vw,1400px);max-width:94vw;max-height:90vh;padding:12px;box-sizing:border-box}dialog::backdrop{background:#000b}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.toolbar strong{margin-right:auto;color:#d4b477}.toolbar button{background:#272e37;color:#e5dfd0;border:1px solid #66583e;border-radius:4px;padding:9px;cursor:pointer}.viewport{height:min(65vh,800px);overflow:auto;background:#263747;text-align:left;touch-action:pan-x pan-y}.viewport img{display:block;max-width:none;height:auto}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;max-height:14vh;overflow:auto;text-align:left;padding:10px;font-size:13px}.swatch{display:inline-block;width:12px;height:12px;margin-right:5px;border:1px solid #aaa}@media(max-width:600px){body{padding:25px 15px}h1{font-size:34px}.choices{grid-template-columns:1fr}}
+</style><style>.symbolkey{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px;font-size:13px}.symbolkey span{display:inline-flex;align-items:center;gap:5px}details.mapkey{text-align:left;margin:8px 0}details.mapkey summary{cursor:pointer;color:#d4b477}</style><style>dialog{overflow:hidden}dialog[open]{display:flex;flex-direction:column;max-height:92dvh;height:92dvh}.toolbar,#status,.mapkey{flex-shrink:0}.viewport{flex:1;min-height:100px;height:auto}.mapkey{max-height:38dvh;overflow:auto;border-top:1px solid #66583e;padding-top:8px}.legend{max-height:none;overflow:visible}.legend span{display:inline-flex;align-items:center}.swatch{flex-shrink:0}.symbolkey{border-top:1px solid #66583e}.mapkey summary{position:sticky;top:0;background:#181c22;padding:5px;z-index:1}@media(max-width:600px){.mapkey{max-height:42dvh}}</style></head><body>
+<h1>Atlas of Izril</h1><p>The Wandering Inn — An Unofficial Fan-Made Atlas</p>
+<div class="intro"><p>Explore the geography, cities, peoples and stories of Izril through an interactive map and companion gazetteer. Locations, distances and geographical features have been mapped as closely to scale as possible using descriptions from the series.</p></div>
+<div class="maps"><a class="card interactive" href="https://azgaar.github.io/Fantasy-Map-Generator/?maplink=https://raw.githubusercontent.com/PyrPressure/Wandering-Inn/main/Izril_Interactive.map&amp;view=1" rel="noopener noreferrer" target="_blank">Interactive Map of Izril<span class="description">Explore settlements, territories, landmarks and regions. Click locations to read their stories, zoom across the continent and toggle map layers.<br/><br/>Opens in a new tab.</span></a>
+<a class="card" href="Izril_Gazetteer.html" rel="noopener noreferrer" target="_blank">Gazetteer of Izril<span class="description">Browse searchable entries, with source references where available. Use interactive map previews to locate each entry and explore its surrounding geography.<br/><br/>Opens in a new tab.</span></a>
+<h2>Map Previews</h2><p class="description">Explore individual map layers without opening the full atlas.</p><div class="choices" id="choices"></div></div>
+<div class="notice"><p><strong>Spoiler Warning:</strong> The atlas and gazetteer contain spoilers from multiple volumes of The Wandering Inn, including later developments.</p><p>This atlas combines canonical descriptions with cartographic interpretation. Where precise locations, distances or boundaries are not established in the series, reasonable approximations have been made. This is not an official canonical map.</p></div>
+<footer>An unofficial fan-made cartographic project.<br/>Based on <em>The Wandering Inn</em> by pirateaba.<br/>Created using Azgaar's Fantasy Map Generator.</footer>
+<dialog aria-labelledby="mapTitle" id="popup"><div class="toolbar"><strong id="mapTitle"></strong><button aria-label="Zoom out" id="minus">−</button><button aria-label="Zoom in" id="plus">+</button><button id="reset">Fit map</button><button id="close">Close</button></div><div class="viewport" id="viewport"><img alt="Map preview" id="mapImage"/></div><div id="status" role="status"></div><details class="mapkey" id="mapkey" open=""><summary>Map Legend</summary><div class="legend" id="legend"></div><div class="symbolkey"><img alt="Settlement, route and boundary symbols" src="Izril_Geographic_Symbol_Key.svg" style="width:100%;max-width:720px;height:auto"/></div></details></dialog>
+<script>
+const views={Geographic:['Geographic Map','Terrain, rivers, roads and settlements.'],Biomes:['Biomes Map','Environmental regions and landscapes.'],Political:['Political Map','State boundaries, territories and holdings.'],Culture:['Culture Map','Cultural regions and distribution.']};
+const $=id=>document.getElementById(id),popup=$('popup'),vp=$('viewport'),img=$('mapImage');let zoom=1,active='';const legends={"Geographic": [["0 m", "rgb(32, 48, 36)"], ["10 m", "rgb(51, 65, 46)"], ["20 m", "rgb(81, 87, 62)"], ["80 m", "rgb(116, 111, 81)"], ["230 m", "rgb(150, 134, 100)"], ["520 m", "rgb(178, 152, 116)"], ["1,000 m", "rgb(196, 163, 128)"], ["1,800 m", "rgb(206, 169, 136)"], ["3,000 m", "rgb(211, 173, 145)"], ["4,600 m", "rgb(215, 180, 156)"], ["6,900 m", "rgb(221, 191, 173)"], ["9,800 m", "rgb(229, 207, 194)"], ["13,500 m", "rgb(240, 226, 219)"], ["18,200–20,000 m", "rgb(251, 248, 246)"]], "Biomes": [["Wasteland", "#868488"], ["Foothills", "#ab7346"], ["Savanna", "#ffdd45"], ["Grassland", "#8bff89"], ["Temperate deciduous forest", "#29bc56"], ["Temperate rainforest", "#409c43"], ["Coniferous Forest", "#0f4700"], ["Mountainous", "#431809"], ["Glacier", "#d5e7eb"], ["Wetland", "#0b2491"], ["Floodplains", "#8decff"], ["Bloodfields", "#dc2727"], ["Great Forest", "#027a46"], ["Volcanic Ridge", "#ac5658"], ["Eternal Grasslands of Archmage Kishkeria", "#b0cea2"], ["Prairie", "#c6cf72"], ["Dry Grassland", "#cbb17a"], ["Subtropical Forest", "#65ad58"], ["Dry Woodland", "#8d9e58"], ["Coral Lands", "#ce819c"], ["Exposed Seabed", "#b9b2a3"], ["Saline Flats", "#e3ddc6"], ["Yellowgrass Plains", "#d5cb80"], ["Gorgelands", "#aa8a6d"], ["Volcanic Barrens", "#81756a"], ["Sea Gardens", "#48bd79"]], "Political": [["Unassigned", "#cfc7af"], ["Reinhart Holdings", "#ff20c3"], ["Pallass", "#ac9b00"], ["Oteslia", "#00b14a"], ["Manus", "#7e7e7e"], ["Zeres", "#00afd2"], ["Fissival", "#ff9b35"], ["Salazsar", "#9c6ba8"], ["Cow Pat Plains", "#745128"], ["Veltras Lands", "#0a9600"], ["House Wellfar", "#5f7fcb"], ["House Terland", "#ffe733"], ["Armoured Hive", "#c27e88"], ["Flying Hive", "#628187"], ["Grand Hive", "#5f6b9f"], ["Twisted Hive", "#695e95"], ["Silent Hive", "#7b5c94"], ["Lomost", "#954147"], ["Soliest Yerr", "#c7855b"], ["Saltfur", "#a48f6c"], ["Stone Spears", "#a08878"], ["House of El", "#ff3852"], ["Inknight", "#8c52ce"], ["Gaarh Marsh", "#cfe145"], ["Demas Metal", "#478cf9"], ["Woven Bladegrass", "#dc5aa6"], ["Az'muzare", "#e9ff83"], ["Loofrel", "#ff865b"], ["Ekhtouch", "#50c7c1"], ["Weatherfur", "#64a5d3"], ["Longstalker's Fang", "#f8cc3d"], ["Silverfang", "#bd6ab2"], ["Greenpaw", "#5af68c"], ["Wild Wastes", "#e54cb3"], ["Sofang", "#e7dc45"], ["Plain's Eye", "#2affa2"], ["Ruinstrider", "#b4e477"], ["Steelfur", "#a89068"], ["Liscor", "#242cff"], ["Decles", "#c18c60"], ["The Founders", "#5d8fbe"], ["Hawkarow", "#c38a5d"]], "Culture": [["Wildlands", "#cfc7af"], ["Gnollish", "#e8e87d"], ["Human", "#7dade8"], ["Drake", "#b56621"], ["Liscorian", "#19cabf"], ["Antinium", "#4e3e50"]]};
 
-    h1 {
-        color: #d4b477;
-        font-size: 42px;
-    }
-
-    .intro {
-        max-width: 750px;
-        margin: 20px auto;
-        line-height: 1.7;
-    }
-
-    .maps {
-        max-width: 650px;
-        margin: 40px auto;
-    }
-
-    a {
-        display: block;
-        padding: 20px;
-        margin: 15px 0;
-        background: #272e37;
-        border: 1px solid #66583e;
-        border-radius: 6px;
-        color: #e5dfd0;
-        text-decoration: none;
-        font-size: 22px;
-        transition: background 0.2s, border-color 0.2s;
-    }
-
-    a:hover {
-        background: #3b4653;
-        border-color: #d4b477;
-    }
-
-    .interactive {
-        background: #353226;
-        border: 2px solid #d4b477;
-        color: #d4b477;
-        padding: 25px;
-    }
-
-    .interactive:hover {
-        background: #49412e;
-    }
-
-    .description {
-        display: block;
-        font-size: 14px;
-        color: #bcb8ae;
-        margin-top: 8px;
-        line-height: 1.6;
-    }
-
-    .notice {
-        max-width: 650px;
-        margin: 35px auto;
-        color: #bcb8ae;
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
-    footer {
-        margin-top: 50px;
-        color: #999;
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
-    @media (max-width: 600px) {
-        body {
-            padding: 25px 15px;
-        }
-
-        h1 {
-            font-size: 34px;
-        }
-
-        a {
-            font-size: 20px;
-        }
-    }
-</style>
-</head>
-
-<body>
-
-<h1>Atlas of Izril</h1>
-
-<p>The Wandering Inn — An Unofficial Fan-Made Atlas</p>
-
-<div class="intro">
-    <p>
-        Explore the geography, cities, peoples and stories
-        of Izril through an interactive map and companion gazetteer.
-        Locations, distances and geographical features have been
-        mapped as closely to scale as possible using descriptions
-        from the series.
-    </p>
-</div>
-
-<div class="maps">
-
-    <a class="interactive"
-       href="https://azgaar.github.io/Fantasy-Map-Generator/?maplink=https://raw.githubusercontent.com/PyrPressure/Wandering-Inn/main/Izril_Interactive.map&amp;view=1"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        Interactive Map of Izril
-
-        <span class="description">
-            Explore settlements, territories, landmarks and regions.
-            Click locations to read their stories, zoom across the
-            continent and toggle map layers to discover different
-            aspects of Izril.
-            <br><br>
-            Opens in a new tab.
-        </span>
-    </a>
-
-    <a href="Izril_Gazetteer.html"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        Gazetteer of Izril
-
-        <span class="description">
-            Browse 240 searchable entries covering settlements,
-            states, provinces, landmarks and regions.
-            Discover their history, significance and connections
-            to the story, with source references where available.
-            Use interactive map previews to locate each entry
-            and explore its surrounding geography.
-            <br><br>
-            Opens in a new tab.
-        </span>
-    </a>
-
-</div>
-
-<div class="notice">
-
-    <p>
-        <strong>Spoiler Warning:</strong>
-        The atlas and gazetteer contain spoilers from multiple
-        volumes of The Wandering Inn, including later developments.
-    </p>
-
-    <p>
-        This atlas combines canonical descriptions with
-        cartographic interpretation. Where precise locations,
-        distances or boundaries are not established in the series,
-        reasonable approximations have been made.
-        This is not an official canonical map.
-    </p>
-
-</div>
-
-<footer>
-    An unofficial fan-made cartographic project.<br>
-    Based on <em>The Wandering Inn</em> by pirateaba.<br>
-    Created using Azgaar's Fantasy Map Generator.
-</footer>
-
-</body>
-</html>
+function drawLegend(){document.querySelector('.symbolkey').hidden=active!=='Geographic';document.querySelector('.symbolkey').style.display=active==='Geographic'?'flex':'none'; $('legend').replaceChildren();for(const [name,color] of legends[active]||[]){const item=document.createElement('span'),sw=document.createElement('i');sw.className='swatch';sw.style.background=color;item.append(sw,document.createTextNode(name));$('legend').append(item)}}
+function fitWidth(){return Math.min(vp.clientWidth,vp.clientHeight*4640/2160)}
+function resize(next){const old=img.clientWidth||1,x=(vp.scrollLeft+vp.clientWidth/2)/old,y=(vp.scrollTop+vp.clientHeight/2)/old;zoom=Math.max(1,Math.min(12,next));img.style.width=fitWidth()*zoom+'px';vp.scrollLeft=x*img.clientWidth-vp.clientWidth/2;vp.scrollTop=y*img.clientWidth-vp.clientHeight/2}
+function openMap(key){active=key;$('mapTitle').textContent=views[key][0];img.alt=views[key][0];$('status').textContent='Loading map…';$('mapkey').open=true;popup.showModal();resize(1);vp.scrollLeft=vp.scrollTop=0;drawLegend();img.src='Izril_Preview_'+key+'.svg'}
+img.onload=()=>{$('status').textContent='Zoom in and scroll or drag to explore.'};img.onerror=()=>{$('status').textContent='Map could not be loaded. Check the preview SVG file.'};
+for(const [key,[name,desc]] of Object.entries(views)){const b=document.createElement('button'),s=document.createElement('span');b.className='card';b.textContent=name;s.className='description';s.textContent=desc;b.append(s);b.onclick=()=>openMap(key);$('choices').append(b)}
+$('plus').onclick=()=>resize(zoom*1.5);$('minus').onclick=()=>resize(zoom/1.5);$('reset').onclick=()=>{resize(1);vp.scrollLeft=vp.scrollTop=0};$('close').onclick=()=>popup.close();window.addEventListener('resize',()=>{if(popup.open)resize(zoom)});$('mapkey').addEventListener('toggle',()=>{if(popup.open)resize(zoom)});img.draggable=false;let drag=null;vp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag=[e.clientX,e.clientY,vp.scrollLeft,vp.scrollTop];vp.setPointerCapture(e.pointerId)});vp.addEventListener('pointermove',e=>{if(drag){vp.scrollLeft=drag[2]-e.clientX+drag[0];vp.scrollTop=drag[3]-e.clientY+drag[1]}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])vp.addEventListener(ev,()=>drag=null);
+</script></body></html>

@@ -1,0 +1,362 @@
+{
+  "Geographic": [
+    [
+      "0 m",
+      "rgb(32, 48, 36)"
+    ],
+    [
+      "10 m",
+      "rgb(51, 65, 46)"
+    ],
+    [
+      "20 m",
+      "rgb(81, 87, 62)"
+    ],
+    [
+      "80 m",
+      "rgb(116, 111, 81)"
+    ],
+    [
+      "230 m",
+      "rgb(150, 134, 100)"
+    ],
+    [
+      "520 m",
+      "rgb(178, 152, 116)"
+    ],
+    [
+      "1,000 m",
+      "rgb(196, 163, 128)"
+    ],
+    [
+      "1,800 m",
+      "rgb(206, 169, 136)"
+    ],
+    [
+      "3,000 m",
+      "rgb(211, 173, 145)"
+    ],
+    [
+      "4,600 m",
+      "rgb(215, 180, 156)"
+    ],
+    [
+      "6,900 m",
+      "rgb(221, 191, 173)"
+    ],
+    [
+      "9,800 m",
+      "rgb(229, 207, 194)"
+    ],
+    [
+      "13,500 m",
+      "rgb(240, 226, 219)"
+    ],
+    [
+      "18,200–20,000 m",
+      "rgb(251, 248, 246)"
+    ]
+  ],
+  "Biomes": [
+    [
+      "Wasteland",
+      "#868488"
+    ],
+    [
+      "Foothills",
+      "#ab7346"
+    ],
+    [
+      "Savanna",
+      "#ffdd45"
+    ],
+    [
+      "Grassland",
+      "#8bff89"
+    ],
+    [
+      "Temperate deciduous forest",
+      "#29bc56"
+    ],
+    [
+      "Temperate rainforest",
+      "#409c43"
+    ],
+    [
+      "Coniferous Forest",
+      "#0f4700"
+    ],
+    [
+      "Mountainous",
+      "#431809"
+    ],
+    [
+      "Glacier",
+      "#d5e7eb"
+    ],
+    [
+      "Wetland",
+      "#0b2491"
+    ],
+    [
+      "Floodplains",
+      "#8decff"
+    ],
+    [
+      "Bloodfields",
+      "#dc2727"
+    ],
+    [
+      "Great Forest",
+      "#027a46"
+    ],
+    [
+      "Volcanic Ridge",
+      "#ac5658"
+    ],
+    [
+      "Eternal Grasslands of Archmage Kishkeria",
+      "#b0cea2"
+    ],
+    [
+      "Prairie",
+      "#c6cf72"
+    ],
+    [
+      "Dry Grassland",
+      "#cbb17a"
+    ],
+    [
+      "Subtropical Forest",
+      "#65ad58"
+    ],
+    [
+      "Dry Woodland",
+      "#8d9e58"
+    ],
+    [
+      "Coral Lands",
+      "#ce819c"
+    ],
+    [
+      "Exposed Seabed",
+      "#b9b2a3"
+    ],
+    [
+      "Saline Flats",
+      "#e3ddc6"
+    ],
+    [
+      "Yellowgrass Plains",
+      "#d5cb80"
+    ],
+    [
+      "Gorgelands",
+      "#aa8a6d"
+    ],
+    [
+      "Volcanic Barrens",
+      "#81756a"
+    ],
+    [
+      "Sea Gardens",
+      "#48bd79"
+    ]
+  ],
+  "Political": [
+    [
+      "Unassigned",
+      "#cfc7af"
+    ],
+    [
+      "Reinhart Holdings",
+      "#ff20c3"
+    ],
+    [
+      "Pallass",
+      "#ac9b00"
+    ],
+    [
+      "Oteslia",
+      "#00b14a"
+    ],
+    [
+      "Manus",
+      "#7e7e7e"
+    ],
+    [
+      "Zeres",
+      "#00afd2"
+    ],
+    [
+      "Fissival",
+      "#ff9b35"
+    ],
+    [
+      "Salazsar",
+      "#9c6ba8"
+    ],
+    [
+      "Cow Pat Plains",
+      "#745128"
+    ],
+    [
+      "Veltras Lands",
+      "#0a9600"
+    ],
+    [
+      "House Wellfar",
+      "#5f7fcb"
+    ],
+    [
+      "House Terland",
+      "#ffe733"
+    ],
+    [
+      "Armoured Hive",
+      "#c27e88"
+    ],
+    [
+      "Flying Hive",
+      "#628187"
+    ],
+    [
+      "Grand Hive",
+      "#5f6b9f"
+    ],
+    [
+      "Twisted Hive",
+      "#695e95"
+    ],
+    [
+      "Silent Hive",
+      "#7b5c94"
+    ],
+    [
+      "Lomost",
+      "#954147"
+    ],
+    [
+      "Soliest Yerr",
+      "#c7855b"
+    ],
+    [
+      "Saltfur",
+      "#a48f6c"
+    ],
+    [
+      "Stone Spears",
+      "#a08878"
+    ],
+    [
+      "House of El",
+      "#ff3852"
+    ],
+    [
+      "Inknight",
+      "#8c52ce"
+    ],
+    [
+      "Gaarh Marsh",
+      "#cfe145"
+    ],
+    [
+      "Demas Metal",
+      "#478cf9"
+    ],
+    [
+      "Woven Bladegrass",
+      "#dc5aa6"
+    ],
+    [
+      "Az'muzare",
+      "#e9ff83"
+    ],
+    [
+      "Loofrel",
+      "#ff865b"
+    ],
+    [
+      "Ekhtouch",
+      "#50c7c1"
+    ],
+    [
+      "Weatherfur",
+      "#64a5d3"
+    ],
+    [
+      "Longstalker's Fang",
+      "#f8cc3d"
+    ],
+    [
+      "Silverfang",
+      "#bd6ab2"
+    ],
+    [
+      "Greenpaw",
+      "#5af68c"
+    ],
+    [
+      "Wild Wastes",
+      "#e54cb3"
+    ],
+    [
+      "Sofang",
+      "#e7dc45"
+    ],
+    [
+      "Plain's Eye",
+      "#2affa2"
+    ],
+    [
+      "Ruinstrider",
+      "#b4e477"
+    ],
+    [
+      "Steelfur",
+      "#a89068"
+    ],
+    [
+      "Liscor",
+      "#242cff"
+    ],
+    [
+      "Decles",
+      "#c18c60"
+    ],
+    [
+      "The Founders",
+      "#5d8fbe"
+    ],
+    [
+      "Hawkarow",
+      "#c38a5d"
+    ]
+  ],
+  "Culture": [
+    [
+      "Wildlands",
+      "#cfc7af"
+    ],
+    [
+      "Gnollish",
+      "#e8e87d"
+    ],
+    [
+      "Human",
+      "#7dade8"
+    ],
+    [
+      "Drake",
+      "#b56621"
+    ],
+    [
+      "Liscorian",
+      "#19cabf"
+    ],
+    [
+      "Antinium",
+      "#4e3e50"
+    ]
+  ]
+}
